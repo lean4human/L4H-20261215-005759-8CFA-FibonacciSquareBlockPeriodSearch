@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-005759-8CFA-FibonacciSquareBlockPeriodSearch",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ef605ab22dcb210407db201ed07e42ee14faafdb58a0eabecafeba6c816c7088",
+      "source": {
+        "revision": "8f9797f0c572cfe562367d3f7d687a971eaba199",
+        "path": "README.md",
+        "sha256": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced",
+        "authors": [
+          "Ctibor O. Zizka"
+        ],
+        "locator": "Pisano period and finite search, line 7",
+        "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $k\\ge1$ there is a least positive $d$ returning the pair $(F_d,F_{d+1})$ to $(0,1)$ modulo $k$. Then $F_{j+d}\\equiv F_j\\pmod k$ for every $j\\ge0$, and a qualifying block exists if and only if one starts at $1\\le i\\le d$.",
+          "title": "A finite search for divisible Fibonacci square sums",
+          "value": "This justifies stopping the search after one period even for excluded lengths."
+        },
+        "zh": {
+          "statement": "对每个 $k\\ge1$，存在最小正整数 $d$ 使 $(F_d,F_{d+1})$ 模 $k$ 回到 $(0,1)$。对所有 $j\\ge0$，有 $F_{j+d}\\equiv F_j\\pmod k$，且存在合格区间当且仅当某个起点 $1\\le i\\le d$ 合格。",
+          "title": "斐波那契平方和整除条件的有限搜索",
+          "value": "这一结论说明，即使给定长度没有合格区间，搜索一个周期也已足够。"
+        }
+      }
+    }
+  }
 }
