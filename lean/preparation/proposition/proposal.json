@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Because the Fibonacci sequence modulo k is periodic with period pisano(k) = A001175(k), it suffices to check i from [1..A001175(k)].",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    ∃ d : ℕ, IsLeast {r : ℕ | returnsPair k r} d ∧\n      (∀ j : ℕ, Nat.fib (j+d) % k = Nat.fib j % k) ∧\n      (hasBlock k ↔ ∃ i : ℕ, 1 ≤ i ∧ i ≤ d ∧ k ∣ fibBlock i k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8f9797f0c572cfe562367d3f7d687a971eaba199",
+  "reading": {
+    "en": {
+      "contribution": "The least return of two successive residues supplies a period and a complete interval of starting indices.",
+      "credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+      "motivation": "This justifies stopping the search after one period even for excluded lengths.",
+      "statement": "For each $k\\ge1$ there is a least positive $d$ returning the pair $(F_d,F_{d+1})$ to $(0,1)$ modulo $k$. Then $F_{j+d}\\equiv F_j\\pmod k$ for every $j\\ge0$, and a qualifying block exists if and only if one starts at $1\\le i\\le d$.",
+      "title": "A finite search for divisible Fibonacci square sums"
+    },
+    "zh": {
+      "contribution": "两个相邻余数的首次回归给出周期和足以检查的起点范围。",
+      "credit": "整数数列在线百科全书 A403235，二〇二六年十二月第十五版，条目作者为 Ctibor O. Zizka。",
+      "motivation": "这一结论说明，即使给定长度没有合格区间，搜索一个周期也已足够。",
+      "statement": "对每个 $k\\ge1$，存在最小正整数 $d$ 使 $(F_d,F_{d+1})$ 模 $k$ 回到 $(0,1)$。对所有 $j\\ge0$，有 $F_{j+d}\\equiv F_j\\pmod k$，且存在合格区间当且仅当某个起点 $1\\le i\\le d$ 合格。",
+      "title": "斐波那契平方和整除条件的有限搜索"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-005759-8CFA-FibonacciSquareBlockPeriodSearch",
+  "review_scope": {
+    "boundary_cases": "Modulo one the initial pair consists of two zero residues and the least positive period is one.",
+    "correspondence": {
+      "conclusion": "For each $k\\ge1$ there is a least positive $d$ returning the pair $(F_d,F_{d+1})$ to $(0,1)$ modulo $k$. Then $F_{j+d}\\equiv F_j\\pmod k$ for every $j\\ge0$, and a qualifying block exists if and only if one starts at $1\\le i\\le d$.",
+      "correspondence": "The least return of two successive residues supplies a period and a complete interval of starting indices.",
+      "definitions": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+      "hypotheses": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+      "reviewer": "site-review-zCSOVSo2hlF1nc6m5u7-l_50XADW7GKTleGx0xkv0EA",
+      "scope": "Pisano period and finite search, line 7",
+      "source_statement": "Because the Fibonacci sequence modulo k is periodic with period pisano(k) = A001175(k), it suffices to check i from [1..A001175(k)]."
+    },
+    "dependencies": "The Fibonacci recurrence, sums over finite ranges, natural divisibility and modular residues.",
+    "domains": "Natural Fibonacci indices and positive block lengths. Finite sums use offsets starting at zero.",
+    "nonvacuity": "The block starting at the first index with length two has two unit terms. Length four supplies a test of exclusion.",
+    "preparer": "site-publication-8f9797f0c572cfe562367d3f7d687a971eaba199",
+    "reviewer": "site-review-zCSOVSo2hlF1nc6m5u7-l_50XADW7GKTleGx0xkv0EA",
+    "source_sha256": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced",
+    "target_digest": "ef605ab22dcb210407db201ed07e42ee14faafdb58a0eabecafeba6c816c7088"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ctibor O. Zizka"
+    ],
+    "locator": "Pisano period and finite search, line 7",
+    "path": "README.md",
+    "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+    "revision": "8f9797f0c572cfe562367d3f7d687a971eaba199",
+    "sha256": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced"
+  },
+  "source_digest": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced",
+  "sources": {
+    "README.md": {
+      "sha256": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fibBlock (i k : ℕ) : ℕ :=\n  ∑ j ∈ Finset.range k, Nat.fib (i + j) ^ 2\n\ndef hasBlock (k : ℕ) : Prop :=\n  1 ≤ k ∧ ∃ i : ℕ, 1 ≤ i ∧ k ∣ fibBlock i k\n\ndef returnsPair (k d : ℕ) : Prop :=\n  1 ≤ d ∧ Nat.fib d % k = 0 ∧ Nat.fib (d+1) % k = 1 % k\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    ∃ d : ℕ, IsLeast {r : ℕ | returnsPair k r} d ∧\n      (∀ j : ℕ, Nat.fib (j+d) % k = Nat.fib j % k) ∧\n      (hasBlock k ↔ ∃ i : ℕ, 1 ≤ i ∧ i ≤ d ∧ k ∣ fibBlock i k)\n",
+    "state": "preparing",
+    "target_digest": "ef605ab22dcb210407db201ed07e42ee14faafdb58a0eabecafeba6c816c7088"
+  },
+  "target_id": "proposition"
+}
