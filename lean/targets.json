@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ef605ab22dcb210407db201ed07e42ee14faafdb58a0eabecafeba6c816c7088",
-      "source": {
-        "revision": "8f9797f0c572cfe562367d3f7d687a971eaba199",
-        "path": "README.md",
-        "sha256": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced",
-        "authors": [
-          "Ctibor O. Zizka"
-        ],
-        "locator": "Pisano period and finite search, line 7",
-        "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author."
-      },
       "reading": {
         "en": {
           "statement": "For each $k\\ge1$ there is a least positive $d$ returning the pair $(F_d,F_{d+1})$ to $(0,1)$ modulo $k$. Then $F_{j+d}\\equiv F_j\\pmod k$ for every $j\\ge0$, and a qualifying block exists if and only if one starts at $1\\le i\\le d$.",
@@ -35,7 +23,43 @@
           "title": "斐波那契平方和整除条件的有限搜索",
           "value": "这一结论说明，即使给定长度没有合格区间，搜索一个周期也已足够。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Modulo one the initial pair consists of two zero residues and the least positive period is one.",
+        "correspondence": {
+          "conclusion": "For each $k\\ge1$ there is a least positive $d$ returning the pair $(F_d,F_{d+1})$ to $(0,1)$ modulo $k$. Then $F_{j+d}\\equiv F_j\\pmod k$ for every $j\\ge0$, and a qualifying block exists if and only if one starts at $1\\le i\\le d$.",
+          "correspondence": "The least return of two successive residues supplies a period and a complete interval of starting indices.",
+          "definitions": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+          "hypotheses": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+          "reviewer": "site-review-zCSOVSo2hlF1nc6m5u7-l_50XADW7GKTleGx0xkv0EA",
+          "scope": "Pisano period and finite search, line 7",
+          "source_statement": "Because the Fibonacci sequence modulo k is periodic with period pisano(k) = A001175(k), it suffices to check i from [1..A001175(k)]."
+        },
+        "dependencies": "The Fibonacci recurrence, sums over finite ranges, natural divisibility and modular residues.",
+        "domains": "Natural Fibonacci indices and positive block lengths. Finite sums use offsets starting at zero.",
+        "evidence": {
+          "audit_sha256": "afa582501c3ab6ae98a25aabc9fc20a991a4dba7c74006b7c22c977fdd0fc2a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f9201fc7dfa3407f7caa7c13a0f7ac7e47c8239c90a1754ae2a155ee6fc467f"
+        },
+        "nonvacuity": "The block starting at the first index with length two has two unit terms. Length four supplies a test of exclusion.",
+        "preparer": "site-publication-8f9797f0c572cfe562367d3f7d687a971eaba199",
+        "reviewer": "site-review-zCSOVSo2hlF1nc6m5u7-l_50XADW7GKTleGx0xkv0EA",
+        "source_sha256": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced",
+        "target_digest": "ef605ab22dcb210407db201ed07e42ee14faafdb58a0eabecafeba6c816c7088"
+      },
+      "source": {
+        "authors": [
+          "Ctibor O. Zizka"
+        ],
+        "locator": "Pisano period and finite search, line 7",
+        "path": "README.md",
+        "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+        "revision": "8f9797f0c572cfe562367d3f7d687a971eaba199",
+        "sha256": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced"
+      },
+      "state": "ready",
+      "target_digest": "ef605ab22dcb210407db201ed07e42ee14faafdb58a0eabecafeba6c816c7088"
     }
   }
 }
