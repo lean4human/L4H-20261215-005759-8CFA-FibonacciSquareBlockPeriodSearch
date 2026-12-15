@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k equal to 1 every residue is zero, d is 1 and both sides of the equivalence hold with i equal to 1. For k equal to 2 the period is 3.",
+      "clause": "source-claim",
+      "conclusion": "IsLeast of the set of returns, periodicity of residues for all j, and the equivalence of hasBlock with a block starting at some i from 1 to d.",
+      "definitions": "returnsPair k d says d is positive and the Fibonacci numbers at d and d plus 1 are zero and one modulo k, the period of A001175. fibBlock i k is the sum of the squares of the k Fibonacci numbers starting at index i, and hasBlock k says k is positive and divides such a sum for some starting index at least one, which is the qualifying block of the entry.",
+      "dependencies": "Nat.fib, modular arithmetic and IsLeast from Mathlib. The proof uses that the residue pair map is invertible, so the orbit of zero and one returns.",
+      "hypotheses": "Only k at least 1. The modulus one case is included, where one modulo one is zero, so the least d is 1, matching A001175 of 1.",
+      "nonvacuity": "Every k at least one is an instance, and for excluded lengths such as 4 the equivalence is what makes non membership decidable by one period of checks.",
+      "quantifiers": "Universal over k at least 1 with an existential least d, universal over all indices j for periodicity, and the existential start in hasBlock matched with a start from 1 to d.",
+      "scope_and_credit": "The target covers line 7 only, for every length, not only members. The source and credit name Ctibor O. Zizka as author of revision 15, which matches the author line of the entry; the edition gives no proof, so no prior solution role is needed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f9201fc7dfa3407f7caa7c13a0f7ac7e47c8239c90a1754ae2a155ee6fc467f",
+  "repository": "lean4human/L4H-20261215-005759-8CFA-FibonacciSquareBlockPeriodSearch",
+  "reviewer_operation": "site-review-zCSOVSo2hlF1nc6m5u7-l_50XADW7GKTleGx0xkv0EA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Line 7 makes one claim with three parts: the least period exists, residues repeat with it, and the block search can be restricted to the first period. The Lean target states all three.",
+  "source_digest": "87414f29f7710308f00a149f5afc6a613cd53d6550cee454bd25ce2ab0a7fced",
+  "target_id": "proposition"
+}
